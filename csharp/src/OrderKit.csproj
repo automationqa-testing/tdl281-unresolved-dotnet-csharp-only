@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The one production .NET project of this branch. The former Domain, Contracts,
+       Pricing, Risk, Reporting and Analysis projects are folders of this project
+       now (same sources, same namespaces, same paths), so a scan or a restore sees
+       one project instead of six. OrderKit.Tests is the only other project, and the
+       repository holds exactly these two .csproj files. -->
+  <PropertyGroup>
+    <TargetFramework>$(OrderKitNetVersion)</TargetFramework>
+    <AssemblyName>OrderKit</AssemblyName>
+    <RootNamespace>OrderKit</RootNamespace>
+    <!-- ASP.NET Core 8 REST API host (src/Api); the TypeScript client calls it. -->
+    <OutputType>Exe</OutputType>
+    <StartupObject>OrderKit.Api.Program</StartupObject>
+    <!-- LangVersion is deliberately NOT set. It defaults from the TargetFramework,
+         which is what makes the family axis one number instead of two. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Every former project keeps its Properties/AssemblyInfo.cs on disk. Only the
+         Domain one compiles; the other four would declare the same assembly
+         attributes again (CS0579). -->
+    <Compile Remove="OrderKit.Contracts/Properties/AssemblyInfo.cs" />
+    <Compile Remove="Services/OrderKit.Pricing/Properties/AssemblyInfo.cs" />
+    <Compile Remove="Services/OrderKit.Risk/Properties/AssemblyInfo.cs" />
+    <Compile Remove="Services/OrderKit.Reporting/Properties/AssemblyInfo.cs" />
+    <!-- Build output left in a former project's folder must never be compiled in. -->
+    <Compile Remove="**/bin/**;**/obj/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="System.Net.Http" />
+    <PackageReference Include="Microsoft.AspNet.Mvc" />
+    <PackageReference Include="System.Text.RegularExpressions" />
+    <PackageReference Include="BouncyCastle" />
+  </ItemGroup>
+
+</Project>
