@@ -3,7 +3,7 @@
   "parentDataset": "../dataset.json",
   "branch": "TDL281-unresolved-dotnet-framework",
   "family": "net-unresolved",
-  "targetFramework": "$(OrderKitNetVersion)",
+  "targetFramework": "net12.0",
   "netLabel": "Unresolved (MSBuild variable, resolves to net12.0 - newer than installed SDKs)",
   "languageVersion": "12.0",
   "languageVersionBelow": "11.0",
