@@ -6,7 +6,7 @@
        one project instead of six. OrderKit.Tests is the only other project, and the
        repository holds exactly these two .csproj files. -->
   <PropertyGroup>
-    <TargetFramework>$(OrderKitNetVersion)</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <AssemblyName>OrderKit</AssemblyName>
     <RootNamespace>OrderKit</RootNamespace>
     <!-- ASP.NET Core 8 REST API host (src/Api); the TypeScript client calls it. -->
@@ -15,6 +15,8 @@
     <!-- LangVersion is deliberately NOT set. It defaults from the TargetFramework,
          which is what makes the family axis one number instead of two. -->
   </PropertyGroup>
+
+  <Import Project="../Framework.Override.props" />
 
   <ItemGroup>
     <!-- Every former project keeps its Properties/AssemblyInfo.cs on disk. Only the

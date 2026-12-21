@@ -11,16 +11,17 @@ keeping only the `csharp/` project and dropping the `typescript/`,
 ~1.8MB / 64 TS files that made the platform also run the full JS/TS tool
 set, slowing down a scan that only needs to exercise the C# code path.
 
-`csharp/Directory.Build.props` defines `<OrderKitNetVersion>net12.0</OrderKitNetVersion>`,
-and `csharp/src/OrderKit.csproj` / `csharp/tests/OrderKit.Tests/OrderKit.Tests.csproj`
-target `$(OrderKitNetVersion)`. This is an MSBuild variable, not a literal
-version string, so the platform's static `.csproj` parser cannot determine
-the target framework ahead of time — the tool is planned and actually
-runs restore/build, which fails with `NETSDK1045` (confirmed locally:
-`dotnet restore src/OrderKit.csproj` under `csharp/` produces exactly
-that error, since no installed SDK supports .NET 12 yet).
+Each `.csproj` has a literal `<TargetFramework>net8.0</TargetFramework>`, then
+imports `csharp/Framework.Override.props`, which replaces it with
+`$(OrderKitNetVersion)` (`net12.0`, set in `csharp/Directory.Build.props`).
+A static reader of the `.csproj` sees .NET 8; the real restore/build targets
+.NET 12 and fails with `NETSDK1045`.
 
-No `global.json` (removed, so SDK-pin mismatch doesn't mask this case).
+The literal is there because the platform's Coverage preview blocks a scan
+when it cannot detect a language version. So the platform detects .NET 8 here:
+the version is misread, not "not determined".
+
+There is no `global.json`, so an SDK pin does not mask this case.
 
 Affected tools this exercises: coverlet, altcover, stryker-net,
 roslyn-analyzers, sonar-cs, security-code-scan, cs_all_defs_uses,

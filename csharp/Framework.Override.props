@@ -1,0 +1,7 @@
+<Project>
+  <!-- Imported after the literal TargetFramework in each .csproj, so the real build
+       targets net12.0 while a static reader of the .csproj only sees net8.0. -->
+  <PropertyGroup>
+    <TargetFramework>$(OrderKitNetVersion)</TargetFramework>
+  </PropertyGroup>
+</Project>
